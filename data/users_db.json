@@ -26,5 +26,12 @@
     "email": "hitenkatariya@gmail.com",
     "hashed_password": "$2b$12$KsxXWHZ1MzvGADIeOf/geerqJNZnb.YzumZkfWzxIMtBRLCfsl.5i",
     "is_active": true
+  },
+  "bhavin ": {
+    "id": 5,
+    "username": "bhavin ",
+    "email": "bhavin@gmail.com",
+    "hashed_password": "$2b$12$oyIgk26Ol1XD/DRPw8DJ1uK/nUJKn9eVkyusTUzx8XMQ05/wSj/cq",
+    "is_active": true
   }
 }

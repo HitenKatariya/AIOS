@@ -30,12 +30,6 @@ export default function LoginPage() {
     finally { setBusy(false); }
   };
 
-  const handleDemo = async () => {
-    setError(""); setBusy(true);
-    try   { await login("demo", "demo123"); router.push("/dashboard"); }
-    catch (err: any) { setError(err.message || "Demo login failed"); setBusy(false); }
-  };
-
   return (
     <div
       className="relative min-h-screen w-full overflow-hidden flex flex-col items-center justify-center"
@@ -218,12 +212,12 @@ export default function LoginPage() {
               />
             </div>
 
-            {/* Buttons */}
-            <div className="flex gap-3 pt-1">
+            {/* Sign In button — full width */}
+            <div className="pt-1">
               <button
                 type="submit"
                 disabled={busy}
-                className="flex-1 py-[13px] rounded-[13px] text-[14px] font-bold btn-accent flex items-center justify-center gap-2"
+                className="w-full py-[13px] rounded-[13px] text-[14px] font-bold btn-accent flex items-center justify-center gap-2"
               >
                 {busy ? (
                   <>
@@ -233,14 +227,6 @@ export default function LoginPage() {
                 ) : (
                   "Sign in →"
                 )}
-              </button>
-              <button
-                type="button"
-                onClick={handleDemo}
-                disabled={busy}
-                className="px-5 py-[13px] rounded-[13px] text-[13px] font-semibold btn-ghost"
-              >
-                Demo
               </button>
             </div>
           </form>

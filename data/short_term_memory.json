@@ -146,5 +146,43 @@
       "conversation_id": "test",
       "timestamp": "2026-06-14T07:32:54.892001+00:00"
     }
+  ],
+  "5": [
+    {
+      "role": "user",
+      "content": "hello my name is as you know and i am courrently in it field and build robots",
+      "conversation_id": "default",
+      "timestamp": "2026-06-14T09:11:45.671145+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Hello Bhavin! It's great to meet you. Being in the IT field and building robots sounds fascinating. If you need any assistance or resources related to your field, feel free to ask!",
+      "conversation_id": "default",
+      "timestamp": "2026-06-14T09:11:59.276338+00:00"
+    },
+    {
+      "role": "user",
+      "content": "give me about robots",
+      "conversation_id": "default",
+      "timestamp": "2026-06-14T09:12:17.636448+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Certainly, Bhavin! Here's some information about robots based on the latest data:\n\n1. **Definition and Functionality**:\n   - A robot is an automatically operated machine that can replace human effort. While they may not necessarily resemble humans, they are designed to perform tasks autonomously or semi-autonomously. [Source](https://www.britannica.com/technology/robot-technology)\n\n2. **Types of Robots**:\n   - Robots come in various forms, including industrial robots, service robots, medical robots, and even humanoid robots. Each type is designed for specific tasks, such as manufacturing, healthcare, or personal assistance. You can explore 20 main types of robots with examples and images [here](https://www.intellspot.com/types-of-robots/).\n\n3. **Robots in 2026**:\n   - The world of robotics in 2026 includes fascinating developments such as cobots (collaborative robots) in hospitals and advanced space robots. These innovations showcase the growing integration of robots in various sectors to enhance efficiency and capabilities. [More facts](https://standardbots.com/blog/facts-about-robots).\n\n4. **Resources and Guides**:\n   - If you're interested in diving deeper into robotics, the IEEE Spectrum offers a comprehensive guide with thousands of entries, including robots, drones, and self-driving cars. [Explore here](https://robotsguide.com/).\n\nThese resources provide a broad overview of the current state and evolution of robotics, which might be particularly interesting given your background in building robots. If you have specific questions or need more detailed information, feel free to ask!",
+      "conversation_id": "default",
+      "timestamp": "2026-06-14T09:12:25.484090+00:00"
+    },
+    {
+      "role": "user",
+      "content": "robo internship",
+      "conversation_id": "default",
+      "timestamp": "2026-06-14T09:13:04.349483+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Here are some current internship listings related to engineering, which could be relevant to your interest in robotics:\n\n### Internshala Listings\n\n1. **[Instrumentation and Control Engineering](https://internshala.com/internships/engineering-internship)**\n   - Company: Material Intelligence Lab\n   - Location: Multiple\n   - Stipend: Unpaid/Not specified\n\n2. **[Blockchain Development](https://internshala.com/internships/engineering-internship)**\n   - Company: EGYANAM Technologies Private Limited\n   - Location: Multiple\n   - Stipend: Unpaid/Not specified\n\n3. **[Infrastructure Engineer](https://internshala.com/internships/engineering-internship)**\n   - Company: Roman Network Private Limited\n   - Location: Multiple\n   - Stipend: Unpaid/Not specified\n\n4. **[Electrical Engineering](https://internshala.com/internships/engineering-internship)**\n   - Company: Devidayal Solar Solutions Private Limited\n   - Location: Multiple\n   - Stipend: Unpaid/Not specified\n\n5. **[Site Engineering (Civil)](https://internshala.com/internships/engineering-internship)**\n   - Company: Next Step Talents Private Limited\n   - Location: Multiple\n   - Stipend: Unpaid/Not specified\n\n### Quick Apply Links\n\n- **Internshala**: [https://internshala.com/internships/engineering-internship](https://internshala.com/internships/engineering-internship)\n- **LinkedIn Jobs**: [https://www.linkedin.com/jobs/search/?keywords=robo+internship&location=India](https://www.linkedin.com/jobs/search/?keywords=robo+internship&location=India)\n- **Naukri**: [https://www.naukri.com/engineering-internship-jobs-in-india](https://www.naukri.com/engineering-internship-jobs-in-india)\n\nYou can explore these links to find more detailed opportunities and apply for internships that match your interests in robotics.",
+      "conversation_id": "default",
+      "timestamp": "2026-06-14T09:13:09.880560+00:00"
+    }
   ]
 }
