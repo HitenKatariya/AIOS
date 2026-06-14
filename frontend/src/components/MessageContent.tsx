@@ -1,23 +1,66 @@
+import React from "react";
 import { CodeBlock } from "./ui/CodeBlock";
 
 function renderInline(text: string): React.ReactNode[] {
   const parts: React.ReactNode[] = [];
-  const regex = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\*[^*]+\*)/g;
+  // Matches: [text](url)  |  `code`  |  **bold**  |  *italic*  |  bare https:// URLs
+  const regex = /(\[([^\]]+)\]\((https?:\/\/[^)]+)\))|(https?:\/\/[^\s,)>]+)|(`[^`]+`)|(\*\*[^*]+\*\*)|(\*[^*]+\*)/g;
   let last = 0;
   let match: RegExpExecArray | null;
+
   while ((match = regex.exec(text)) !== null) {
     if (match.index > last) {
       parts.push(text.slice(last, match.index));
     }
+
     if (match[1]) {
-      parts.push(<code key={parts.length} className="bg-bg-input text-[13px] px-1.5 py-[1px] rounded-[4px] font-mono text-text-primary border border-border-default">{match[1].slice(1, -1)}</code>);
-    } else if (match[2]) {
-      parts.push(<strong key={parts.length} className="font-semibold">{match[2].slice(2, -2)}</strong>);
-    } else if (match[3]) {
-      parts.push(<em key={parts.length} className="italic">{match[3].slice(1, -1)}</em>);
+      // [label](url)
+      parts.push(
+        <a
+          key={parts.length}
+          href={match[3]}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ color: "#818cf8", textDecoration: "underline", wordBreak: "break-all" }}
+          onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#c7d2fe"; }}
+          onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#818cf8"; }}
+        >
+          {match[2]}
+        </a>
+      );
+    } else if (match[4]) {
+      // bare URL
+      parts.push(
+        <a
+          key={parts.length}
+          href={match[4]}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ color: "#818cf8", textDecoration: "underline", wordBreak: "break-all" }}
+          onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#c7d2fe"; }}
+          onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#818cf8"; }}
+        >
+          {match[4]}
+        </a>
+      );
+    } else if (match[5]) {
+      // `inline code`
+      parts.push(
+        <code key={parts.length} className="bg-bg-input text-[13px] px-1.5 py-[1px] rounded-[4px] font-mono text-text-primary border border-border-default">
+          {match[5].slice(1, -1)}
+        </code>
+      );
+    } else if (match[6]) {
+      // **bold**
+      parts.push(<strong key={parts.length} className="font-semibold">{match[6].slice(2, -2)}</strong>);
+    } else if (match[7]) {
+      // *italic*
+      parts.push(<em key={parts.length} className="italic">{match[7].slice(1, -1)}</em>);
     }
+
     last = regex.lastIndex;
   }
+
   if (last < text.length) {
     parts.push(text.slice(last));
   }

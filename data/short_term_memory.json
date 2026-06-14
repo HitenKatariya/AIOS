@@ -95,6 +95,30 @@
       "content": "I don't have real-time access to current internship openings, but I can suggest some ways to find internships in Surat:\n\n1. **Online Job Portals**: Websites like LinkedIn, Indeed, and Internshala often list internship opportunities. You can filter the search results by location to find openings in Surat.\n\n2. **Company Websites**: Check the career sections of companies based in Surat. Many companies post internship opportunities directly on their websites.\n\n3. **University Career Services**: If you are a student, your university's career services office might have listings for local internships.\n\n4. **Networking**: Connect with professionals in your field on LinkedIn or through local networking events to learn about potential internship opportunities.\n\n5. **Local Job Fairs**: Keep an eye out for job fairs in Surat, where companies often recruit interns.\n\nIf you need more specific guidance or help with your search, feel free to ask!",
       "conversation_id": "default",
       "timestamp": "2026-06-14T07:08:53.711370+00:00"
+    },
+    {
+      "role": "user",
+      "content": "find ml internship",
+      "conversation_id": "agent",
+      "timestamp": "2026-06-14T08:10:04.858589+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "To find a machine learning internship, you can follow these steps:\n\n1. **Online Job Portals**: \n   - Use platforms like LinkedIn, Indeed, and Internshala to search for machine learning internships. You can use search filters to narrow down results to internships in Surat or remote opportunities if you're open to them.\n\n2. **Company Websites**:\n   - Visit the careers page of companies that are known for their work in AI and ML. Check for any internship postings or consider reaching out to them directly with your resume and a cover letter expressing your interest.\n\n3. **Networking**:\n   - Leverage LinkedIn to connect with professionals in the AI/ML field. Engaging in conversations or joining AI/ML groups can lead to discovering internship opportunities.\n   - Attend local tech meetups or webinars which might lead to networking opportunities and potential internship offers.\n\n4. **University Career Services**:\n   - If you're affiliated with a university, check with the career services office for any internship opportunities in ML. They might have partnerships with local companies.\n\n5. **Research Institutions and Labs**:\n   - Check if any research institutions or labs in Surat are offering internships. Engaging in a research-based internship can be highly beneficial for learning and experience.\n\n6. **Social Media and Forums**:\n   - Follow companies and industry leaders on platforms like Twitter or Reddit. Sometimes opportunities are shared in these informal networks.\n\nWhen applying, tailor your resume to highlight your skills in ML, AI, and AIML. Include projects, coursework, or any relevant experience that showcases your capability in the field. If you need help with your resume or preparing for interviews, feel free to ask!",
+      "conversation_id": "agent",
+      "timestamp": "2026-06-14T08:10:20.357202+00:00"
+    },
+    {
+      "role": "user",
+      "content": "List AI/ML research papers with links",
+      "conversation_id": "default",
+      "timestamp": "2026-06-14T08:11:55.677408+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Here are the latest AI/ML research papers available:\n\n1. **[InterleaveThinker: Reinforcing Agentic Interleaved Generation](https://arxiv.org/abs/2606.13679)**\n   - Authors: Dian Zheng, Harry Lee, Manyuan Zhang, Kaituo Feng\n   - Published: June 2026\n   - PDF: [Download PDF](https://arxiv.org/pdf/2606.13679.pdf)\n\n2. **[Automated reproducibility assessments in the social and behavioral sciences using large language models](https://arxiv.org/abs/2606.13670)**\n   - Authors: Tobias Holtdirk, Pietro Marcolongo, Anna Steinberg Schulten, Felix Henninger\n   - Published: June 2026\n   - PDF: [Download PDF](https://arxiv.org/pdf/2606.13670.pdf)\n\n3. **[Agents-K1: Towards Agent-native Knowledge Orchestration](https://arxiv.org/abs/2606.13669)**\n   - Authors: Zongsheng Cao, Bihao Zhan, Jinxin Shi, Jiong Wang\n   - Published: June 2026\n   - PDF: [Download PDF](https://arxiv.org/pdf/2606.13669.pdf)\n\n4. **[EurekAgent: Agent Environment Engineering is All You Need For Autonomous Scientific Discovery](https://arxiv.org/abs/2606.13662)**\n   - Authors: Amy Xin, Jiening Siow, Junjie Wang, Zijun Yao\n   - Published: June 2026\n   - PDF: [Download PDF](https://arxiv.org/pdf/2606.13662.pdf)\n\n5. **[Before You Think: System 0, AI-Mediated Cognition and Cognitive Colonization](https://arxiv.org/abs/2606.13658)**\n   - Authors: Marianna Bergamaschi Ganapini, Massimo Chiriatti, Enrico Panai, Giuseppe Riva\n   - Published: June 2026\n   - PDF: [Download PDF](https://arxiv.org/pdf/2606.13658.pdf)\n\nYou can click on the links to read the abstracts and download the full papers.",
+      "conversation_id": "default",
+      "timestamp": "2026-06-14T08:12:08.332089+00:00"
     }
   ],
   "1": [

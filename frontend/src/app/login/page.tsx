@@ -150,20 +150,6 @@ export default function LoginPage() {
         </p>
       </div>
 
-      {/* ── Bottom feature strip ── */}
-      <div className="flex items-center justify-center gap-8 mt-10 flex-wrap">
-        {[
-          { icon: "◈", label: "Responsive Design", desc: "Works on all devices" },
-          { icon: "◆", label: "SEO Friendly", desc: "Clean, optimised structure" },
-          { icon: "◎", label: "Interactive", desc: "Dynamic animations & AI" },
-        ].map(f => (
-          <div key={f.label} className="flex flex-col items-center text-center gap-1">
-            <span className="text-[20px]" style={{ color: "#6366f1" }}>{f.icon}</span>
-            <div className="text-[12px] font-semibold" style={{ color: "#c7d2fe" }}>{f.label}</div>
-            <div className="text-[11px]" style={{ color: "#44445a" }}>{f.desc}</div>
-          </div>
-        ))}
-      </div>
     </LampContainer>
   );
 }
