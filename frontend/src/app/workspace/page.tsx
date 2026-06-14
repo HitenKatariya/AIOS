@@ -172,43 +172,35 @@ export default function WorkspacePage() {
             messages.map((m, i) => (
               <div key={i} className={`flex gap-3 animate-slide-up ${m.role === "user" ? "justify-end" : "justify-start"}`}>
                 {m.role === "assistant" && (
-                  <div className="w-8 h-8 rounded-[8px] flex items-center justify-center text-[16px] flex-shrink-0 mt-1"
-                    style={{ background: "rgba(99,102,241,0.15)", border: "1px solid rgba(99,102,241,0.3)" }}>
+                  <div className="w-9 h-9 rounded-[10px] flex items-center justify-center text-[17px] flex-shrink-0 mt-0.5"
+                    style={{ background: "rgba(99,102,241,0.12)", border: "1px solid rgba(99,102,241,0.25)", boxShadow: "0 0 12px rgba(99,102,241,0.1)" }}>
                     {selectedAgent.icon}
                   </div>
                 )}
-                <div className={`max-w-[75%] space-y-1 ${m.role === "user" ? "items-end" : "items-start"} flex flex-col`}>
-                  <div className={`rounded-[14px] px-4 py-3 text-[14px] leading-relaxed ${
-                    m.role === "user"
-                      ? "text-white"
-                      : "text-text-primary"
-                  }`}
-                    style={m.role === "user"
-                      ? { background: "linear-gradient(135deg,#6366f1,#818cf8)" }
-                      : { background: "var(--color-bg-card)", border: "1px solid var(--color-border-default)" }
-                    }>
+                <div className={`max-w-[76%] space-y-1.5 ${m.role === "user" ? "items-end" : "items-start"} flex flex-col`}>
+                  <div className={`rounded-[16px] px-4 py-3 text-[14px] leading-relaxed ${
+                    m.role === "user" ? "msg-user text-white rounded-br-[4px]" : "msg-ai text-text-primary rounded-bl-[4px]"
+                  }`}>
                     {m.role === "user" ? m.content : <MessageContent content={m.content} />}
                   </div>
-                  <div className="flex items-center gap-2 px-1">
+                  <div className={`flex items-center gap-2 px-1 ${m.role === "user" ? "flex-row-reverse" : ""}`}>
                     <span className="text-[10px] text-text-muted">
                       {m.timestamp?.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                     </span>
                     {m.role === "assistant" && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded-full"
-                        style={{ background: "rgba(99,102,241,0.1)", color: "#818cf8" }}>
-                        {m.agent}
-                      </span>
+                      <span className="agent-chip">{m.agent}</span>
                     )}
                   </div>
                 </div>
                 {m.role === "user" && (
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center text-[13px] font-bold text-white flex-shrink-0 mt-1"
-                    style={{ background: "linear-gradient(135deg,#6366f1,#c084fc)" }}>
+                  <div className="w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-black text-white flex-shrink-0 mt-0.5"
+                    style={{ background: "linear-gradient(135deg,#5558e8,#a855f7)", boxShadow: "0 0 14px rgba(99,102,241,0.3)" }}>
                     {user.username[0].toUpperCase()}
                   </div>
                 )}
               </div>
             ))
+
           )}
           {busy && (
             <div className="flex gap-3 justify-start animate-slide-up">
