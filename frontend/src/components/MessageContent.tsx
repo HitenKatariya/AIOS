@@ -3,8 +3,13 @@ import { CodeBlock } from "./ui/CodeBlock";
 
 function renderInline(text: string): React.ReactNode[] {
   const parts: React.ReactNode[] = [];
-  // Matches: [text](url)  |  `code`  |  **bold**  |  *italic*  |  bare https:// URLs
-  const regex = /(\[([^\]]+)\]\((https?:\/\/[^)]+)\))|(https?:\/\/[^\s,)>]+)|(`[^`]+`)|(\*\*[^*]+\*\*)|(\*[^*]+\*)/g;
+  // Matches: 
+  // 1. [text](url) markdown link
+  // 2. bare URLs starting with http://, https://, or www. (ignoring trailing punctuation)
+  // 3. `inline code`
+  // 4. **bold**
+  // 5. *italic*
+  const regex = /(\[([^\]]+)\]\(([^)]+)\))|(\b(?:https?:\/\/|www\.)[^\s,)>]+(?:\([^\s,)>]*\)|[^\s,;.:!?`'"()<>]))|(`[^`]+`)|(\*\*[^*]+\*\*)|(\*[^*]+\*)/g;
   let last = 0;
   let match: RegExpExecArray | null;
 
@@ -15,30 +20,34 @@ function renderInline(text: string): React.ReactNode[] {
 
     if (match[1]) {
       // [label](url)
+      let href = match[3];
+      if (href.startsWith("www.")) {
+        href = `https://${href}`;
+      }
       parts.push(
         <a
           key={parts.length}
-          href={match[3]}
+          href={href}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: "#818cf8", textDecoration: "underline", wordBreak: "break-all" }}
-          onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#c7d2fe"; }}
-          onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#818cf8"; }}
+          className="text-text-link hover:text-[#c7d2fe] transition-colors duration-150 underline break-all font-medium"
         >
           {match[2]}
         </a>
       );
     } else if (match[4]) {
       // bare URL
+      let href = match[4];
+      if (href.startsWith("www.")) {
+        href = `https://${href}`;
+      }
       parts.push(
         <a
           key={parts.length}
-          href={match[4]}
+          href={href}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: "#818cf8", textDecoration: "underline", wordBreak: "break-all" }}
-          onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#c7d2fe"; }}
-          onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#818cf8"; }}
+          className="text-text-link hover:text-[#c7d2fe] transition-colors duration-150 underline break-all font-medium"
         >
           {match[4]}
         </a>

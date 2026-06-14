@@ -183,6 +183,60 @@
       "content": "Here are some current internship listings related to engineering, which could be relevant to your interest in robotics:\n\n### Internshala Listings\n\n1. **[Instrumentation and Control Engineering](https://internshala.com/internships/engineering-internship)**\n   - Company: Material Intelligence Lab\n   - Location: Multiple\n   - Stipend: Unpaid/Not specified\n\n2. **[Blockchain Development](https://internshala.com/internships/engineering-internship)**\n   - Company: EGYANAM Technologies Private Limited\n   - Location: Multiple\n   - Stipend: Unpaid/Not specified\n\n3. **[Infrastructure Engineer](https://internshala.com/internships/engineering-internship)**\n   - Company: Roman Network Private Limited\n   - Location: Multiple\n   - Stipend: Unpaid/Not specified\n\n4. **[Electrical Engineering](https://internshala.com/internships/engineering-internship)**\n   - Company: Devidayal Solar Solutions Private Limited\n   - Location: Multiple\n   - Stipend: Unpaid/Not specified\n\n5. **[Site Engineering (Civil)](https://internshala.com/internships/engineering-internship)**\n   - Company: Next Step Talents Private Limited\n   - Location: Multiple\n   - Stipend: Unpaid/Not specified\n\n### Quick Apply Links\n\n- **Internshala**: [https://internshala.com/internships/engineering-internship](https://internshala.com/internships/engineering-internship)\n- **LinkedIn Jobs**: [https://www.linkedin.com/jobs/search/?keywords=robo+internship&location=India](https://www.linkedin.com/jobs/search/?keywords=robo+internship&location=India)\n- **Naukri**: [https://www.naukri.com/engineering-internship-jobs-in-india](https://www.naukri.com/engineering-internship-jobs-in-india)\n\nYou can explore these links to find more detailed opportunities and apply for internships that match your interests in robotics.",
       "conversation_id": "default",
       "timestamp": "2026-06-14T09:13:09.880560+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Here are some links: www.google.com, https://openai.com, and [React Docs](https://react.dev).",
+      "conversation_id": "default",
+      "timestamp": "2026-06-14T09:24:20.083258+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Here are the links you mentioned:\n\n1. [Google](http://www.google.com)\n2. [OpenAI](https://openai.com)\n3. [React Docs](https://react.dev)\n\nFeel free to click on any of them to explore further!",
+      "conversation_id": "default",
+      "timestamp": "2026-06-14T09:24:22.344870+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Help me write a resume",
+      "conversation_id": "default",
+      "timestamp": "2026-06-14T09:27:17.328202+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Sure, Bhavin! Let's create a resume that highlights your skills and experience. Here's a draft structure you can use:\n\n---\n\n**Bhavin [Last Name]**  \nEmail: bhavin@gmail.com  \nPhone: [Your Phone Number]  \nLinkedIn: [Your LinkedIn Profile]  \nGitHub: [Your GitHub Profile] (if applicable)  \nLocation: [Your City, State]  \n\n---\n\n**Professional Summary**  \nAspiring IT professional with a passion for robotics and automation. Skilled in React, Go, and AI technologies, with hands-on experience in building robots. Eager to leverage technical skills and innovative mindset to contribute to cutting-edge projects.\n\n---\n\n**Skills**  \n- Programming Languages: React, Go, AI  \n- Robotics: Design and development of autonomous robots  \n- Web Development: Front-end development using React  \n- Problem-solving and analytical skills  \n- Strong communication and teamwork abilities  \n\n---\n\n**Experience**  \n\n**Robotics Developer Intern**  \n[Company Name], [Location]  \n[Month, Year] – Present  \n- Collaborated with a team to design and build autonomous robots for various applications.\n- Developed software components using Go and React to enhance robot functionality.\n- Conducted testing and debugging to ensure optimal performance of robotic systems.\n\n**Junior IT Specialist**  \n[Previous Company Name], [Location]  \n[Month, Year] – [Month, Year]  \n- Assisted in maintaining IT infrastructure and troubleshooting technical issues.\n- Supported the development of web applications using React.\n- Engaged in regular team meetings to discuss project progress and innovation strategies.\n\n---\n\n**Education**  \nBachelor of Science in Information Technology  \n[University Name], [Location]  \n[Month, Year] – [Month, Year]  \n\n---\n\n**Projects**  \n**[Project Name]**  \n- Developed an autonomous robot capable of [Brief Description of Functionality].\n- Implemented AI algorithms to enhance decision-making processes.\n\n---\n\n**Certifications**  \n- [Certification Name]  \n- [Certification Name]  \n\n---\n\n**Interests**  \n- Robotics and Automation  \n- AI and Machine Learning  \n- Web Development  \n\n---\n\n**References Available Upon Request**\n\n---\n\nFeel free to modify the sections with your actual details and achievements. Let me know if you need more help with any specific section!",
+      "conversation_id": "default",
+      "timestamp": "2026-06-14T09:27:21.530533+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Who am I?",
+      "conversation_id": "default",
+      "timestamp": "2026-06-14T09:27:59.287900+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "You are Bhavin, an individual currently working in the IT field with a focus on building robots. You have skills in React, Go, and AI. Your email is bhavin@gmail.com.",
+      "conversation_id": "default",
+      "timestamp": "2026-06-14T09:28:02.184741+00:00"
+    },
+    {
+      "role": "user",
+      "content": "give me python code to buid calculater",
+      "conversation_id": "agent",
+      "timestamp": "2026-06-14T09:28:50.791772+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Certainly, Bhavin! Here's a simple Python script to build a basic calculator that can perform addition, subtraction, multiplication, and division. This script uses functions for each operation and allows users to input numbers and choose the operation they want to perform.\n\n```python\ndef add(x, y):\n    \"\"\"Return the sum of x and y.\"\"\"\n    return x + y\n\ndef subtract(x, y):\n    \"\"\"Return the difference between x and y.\"\"\"\n    return x - y\n\ndef multiply(x, y):\n    \"\"\"Return the product of x and y.\"\"\"\n    return x * y\n\ndef divide(x, y):\n    \"\"\"Return the quotient of x divided by y. Handles division by zero.\"\"\"\n    if y == 0:\n        return \"Error: Division by zero is undefined.\"\n    return x / y\n\ndef calculator():\n    \"\"\"Simple calculator function.\"\"\"\n    print(\"Welcome to the Python Calculator!\")\n\n    while True:\n        print(\"\\nSelect operation:\")\n        print(\"1. Addition\")\n        print(\"2. Subtraction\")\n        print(\"3. Multiplication\")\n        print(\"4. Division\")\n        print(\"5. Exit\")\n\n        choice = input(\"Enter choice (1/2/3/4/5): \")\n\n        if choice == '5':\n            print(\"Exiting the calculator. Goodbye!\")\n            break\n\n        # Check if choice is one of the valid options\n        if choice in ['1', '2', '3', '4']:\n            try:\n                num1 = float(input(\"Enter first number: \"))\n                num2 = float(input(\"Enter second number: \"))\n            except ValueError:\n                print(\"Error: Invalid input. Please enter numeric values.\")\n                continue\n\n            if choice == '1':\n                print(f\"Result: {num1} + {num2} = {add(num1, num2)}\")\n            elif choice == '2':\n                print(f\"Result: {num1} - {num2} = {subtract(num1, num2)}\")\n            elif choice == '3':\n                print(f\"Result: {num1} * {num2} = {multiply(num1, num2)}\")\n            elif choice == '4':\n                print(f\"Result: {num1} / {num2} = {divide(num1, num2)}\")\n        else:\n            print(\"Error: Invalid choice. Please select a valid operation.\")\n\nif __name__ == \"__main__\":\n    calculator()\n```\n\n### Explanation:\n- **Functions**: Each arithmetic operation has its own function (`add`, `subtract`, `multiply`, `divide`) for clarity and modularity.\n- **Main Loop**: The `calculator` function provides a menu for the user to select an operation or exit the program.\n- **User Input**: The program takes numeric input from the user and checks for valid input to prevent errors.\n- **Division by Zero**: The `divide` function includes a check to prevent division by zero, which would lead to an error.\n- **Exit Option**: The user can exit the calculator by selecting option 5.\n\nYou can run this script in any Python environment. Adjust or expand the functionality as needed for more complex operations!",
+      "conversation_id": "agent",
+      "timestamp": "2026-06-14T09:29:00.467767+00:00"
+    },
+    {
+      "role": "user",
+      "content": "with more",
+      "conversation_id": "agent",
+      "timestamp": "2026-06-14T09:29:27.855082+00:00"
     }
   ]
 }

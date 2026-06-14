@@ -39,7 +39,12 @@
     "email": "bhavin@gmail.com",
     "location": "",
     "occupation": "",
-    "skills": [],
+    "skills": [
+      "react",
+      "go",
+      "ai",
+      "python"
+    ],
     "goals": [],
     "projects": [],
     "education": [],
