@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState, useEffect, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { LampContainer } from "@/components/LampContainer";
 import Link from "next/link";
 
 export default function LoginPage() {
@@ -32,80 +33,137 @@ export default function LoginPage() {
     catch (err: any) { setError(err.message || "Demo login failed"); setBusy(false); }
   };
 
-  const inputCls = "w-full rounded-[12px] px-4 py-3 text-[14px] text-text-primary placeholder-text-muted outline-none transition-all bg-bg-input";
-  const inputStyle = { border: "1px solid var(--color-border-default)" };
   const inputFocus = (e: React.FocusEvent<HTMLInputElement>) => {
-    e.target.style.borderColor = "rgba(99,102,241,0.6)";
-    e.target.style.boxShadow = "0 0 0 3px rgba(99,102,241,0.12)";
+    e.target.style.borderColor = "rgba(99,102,241,0.7)";
+    e.target.style.boxShadow = "0 0 0 3px rgba(99,102,241,0.15)";
   };
   const inputBlur = (e: React.FocusEvent<HTMLInputElement>) => {
-    e.target.style.borderColor = "var(--color-border-default)";
+    e.target.style.borderColor = "rgba(255,255,255,0.08)";
     e.target.style.boxShadow = "none";
   };
 
+  const inputCls = "w-full rounded-[12px] px-4 py-3 text-[14px] text-white placeholder-[#44445a] outline-none transition-all";
+  const inputStyle: React.CSSProperties = {
+    background: "rgba(255,255,255,0.04)",
+    border: "1px solid rgba(255,255,255,0.08)",
+  };
+
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      {/* Glow orb */}
-      <div className="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(ellipse, rgba(99,102,241,0.12) 0%, transparent 70%)" }} />
-
-      <div className="w-full max-w-[380px] animate-slide-up">
-        {/* Card */}
-        <div className="rounded-[20px] p-8 space-y-6"
-          style={{ background: "rgba(13,13,26,0.9)", border: "1px solid rgba(255,255,255,0.08)", backdropFilter: "blur(20px)", boxShadow: "0 40px 80px rgba(0,0,0,0.6)" }}>
-
-          {/* Logo */}
-          <div className="text-center space-y-3">
-            <div className="mx-auto w-20 h-20 rounded-[20px] overflow-hidden flex items-center justify-center animate-pulse-glow"
-              style={{ background: "rgba(10,20,60,0.8)", border: "1px solid rgba(99,102,241,0.3)" }}>
-              <Image src="/logo.png" alt="AI OS" width={80} height={80} className="object-contain" style={{ mixBlendMode: "screen" }} />
-            </div>
-            <div>
-              <h1 className="text-[24px] font-bold gradient-text">AI OS</h1>
-              <p className="text-[13px] text-text-muted mt-1">Autonomous Personal & Business OS</p>
-            </div>
+    <LampContainer>
+      {/* ── Hero headline above card ── */}
+      <div className="text-center mb-8 space-y-3">
+        <div className="flex items-center justify-center gap-3 mb-4">
+          <div
+            className="w-14 h-14 rounded-[16px] overflow-hidden flex items-center justify-center"
+            style={{ background: "rgba(5,15,60,0.9)", border: "1px solid rgba(99,102,241,0.4)" }}
+          >
+            <Image
+              src="/logo.png" alt="AI OS" width={56} height={56}
+              className="object-contain" style={{ mixBlendMode: "screen" }}
+            />
           </div>
-
-          {/* Error */}
-          {error && (
-            <div className="rounded-[10px] p-3 text-[13px] animate-slide-up"
-              style={{ background: "rgba(248,113,113,0.1)", border: "1px solid rgba(248,113,113,0.3)", color: "#f87171" }}>
-              {error}
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-[12px] text-text-muted mb-1.5 uppercase tracking-wider">Username</label>
-              <input type="text" value={username} onChange={e => setUsername(e.target.value)}
-                required placeholder="Enter your username"
-                className={inputCls} style={inputStyle} onFocus={inputFocus} onBlur={inputBlur} />
-            </div>
-            <div>
-              <label className="block text-[12px] text-text-muted mb-1.5 uppercase tracking-wider">Password</label>
-              <input type="password" value={password} onChange={e => setPassword(e.target.value)}
-                required placeholder="Enter your password"
-                className={inputCls} style={inputStyle} onFocus={inputFocus} onBlur={inputBlur} />
-            </div>
-
-            <div className="flex gap-3 pt-1">
-              <button type="submit" disabled={busy} className="flex-1 py-3 rounded-[12px] text-[14px] font-semibold btn-accent">
-                {busy ? <span className="inline-flex items-center gap-2"><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin-slow" />Signing in...</span> : "Sign In"}
-              </button>
-              <button type="button" onClick={handleDemo} disabled={busy}
-                className="px-4 py-3 rounded-[12px] text-[13px] font-medium transition-all hover:bg-bg-hover"
-                style={{ border: "1px solid var(--color-border-hover)", color: "var(--color-text-secondary)" }}>
-                Demo
-              </button>
-            </div>
-          </form>
-
-          <p className="text-center text-[13px] text-text-muted">
-            Don&apos;t have an account?{" "}
-            <Link href="/register" className="font-medium hover:underline" style={{ color: "#818cf8" }}>Create one</Link>
-          </p>
+        </div>
+        <h1 className="text-[40px] sm:text-[52px] font-bold leading-none">
+          <span style={{
+            background: "linear-gradient(135deg,#c7d2fe,#818cf8,#6366f1)",
+            WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
+          }}>
+            AI OS
+          </span>
+        </h1>
+        <p className="text-[15px]" style={{ color: "#8888aa" }}>
+          Your Autonomous Personal & Business Operating System
+        </p>
+        {/* Feature badges */}
+        <div className="flex items-center justify-center gap-2 flex-wrap pt-1">
+          {["Live Web Search", "Persistent Memory", "Multi-Agent AI"].map(f => (
+            <span key={f} className="px-2.5 py-1 rounded-full text-[11px] font-medium"
+              style={{ background: "rgba(99,102,241,0.12)", border: "1px solid rgba(99,102,241,0.3)", color: "#818cf8" }}>
+              ✦ {f}
+            </span>
+          ))}
         </div>
       </div>
-    </div>
+
+      {/* ── Login Card ── */}
+      <div
+        className="w-full max-w-[380px]"
+        style={{
+          background: "rgba(13,13,26,0.85)",
+          border: "1px solid rgba(99,102,241,0.25)",
+          borderRadius: "20px",
+          backdropFilter: "blur(24px)",
+          boxShadow: "0 32px 80px rgba(0,0,0,0.7), 0 0 40px rgba(99,102,241,0.08)",
+          padding: "32px",
+        }}
+      >
+        {error && (
+          <div className="rounded-[10px] p-3 text-[13px] mb-4"
+            style={{ background: "rgba(248,113,113,0.1)", border: "1px solid rgba(248,113,113,0.3)", color: "#f87171" }}>
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-[11px] font-semibold mb-1.5 uppercase tracking-widest" style={{ color: "#44445a" }}>
+              Username
+            </label>
+            <input type="text" value={username} onChange={e => setUsername(e.target.value)}
+              required placeholder="Enter your username"
+              className={inputCls} style={inputStyle} onFocus={inputFocus} onBlur={inputBlur} />
+          </div>
+          <div>
+            <label className="block text-[11px] font-semibold mb-1.5 uppercase tracking-widest" style={{ color: "#44445a" }}>
+              Password
+            </label>
+            <input type="password" value={password} onChange={e => setPassword(e.target.value)}
+              required placeholder="Enter your password"
+              className={inputCls} style={inputStyle} onFocus={inputFocus} onBlur={inputBlur} />
+          </div>
+
+          <div className="flex gap-3 pt-2">
+            <button type="submit" disabled={busy}
+              className="flex-1 py-3 rounded-[12px] text-[14px] font-semibold transition-all flex items-center justify-center gap-2"
+              style={{ background: "linear-gradient(135deg,#6366f1,#818cf8)", color: "white" }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.boxShadow = "0 0 24px rgba(99,102,241,0.5)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.boxShadow = "none"; }}>
+              {busy
+                ? <><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />Signing in...</>
+                : "Sign In →"}
+            </button>
+            <button type="button" onClick={handleDemo} disabled={busy}
+              className="px-4 py-3 rounded-[12px] text-[13px] font-medium transition-all"
+              style={{ border: "1px solid rgba(255,255,255,0.12)", color: "#8888aa" }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.05)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent"; }}>
+              Demo
+            </button>
+          </div>
+        </form>
+
+        <p className="text-center text-[13px] mt-5" style={{ color: "#44445a" }}>
+          Don&apos;t have an account?{" "}
+          <Link href="/register" className="font-medium hover:underline" style={{ color: "#818cf8" }}>
+            Create one
+          </Link>
+        </p>
+      </div>
+
+      {/* ── Bottom feature strip ── */}
+      <div className="flex items-center justify-center gap-8 mt-10 flex-wrap">
+        {[
+          { icon: "◈", label: "Responsive Design", desc: "Works on all devices" },
+          { icon: "◆", label: "SEO Friendly", desc: "Clean, optimised structure" },
+          { icon: "◎", label: "Interactive", desc: "Dynamic animations & AI" },
+        ].map(f => (
+          <div key={f.label} className="flex flex-col items-center text-center gap-1">
+            <span className="text-[20px]" style={{ color: "#6366f1" }}>{f.icon}</span>
+            <div className="text-[12px] font-semibold" style={{ color: "#c7d2fe" }}>{f.label}</div>
+            <div className="text-[11px]" style={{ color: "#44445a" }}>{f.desc}</div>
+          </div>
+        ))}
+      </div>
+    </LampContainer>
   );
 }
