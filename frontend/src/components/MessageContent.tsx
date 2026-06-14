@@ -32,7 +32,7 @@ function renderInline(text: string): React.ReactNode[] {
           rel="noopener noreferrer"
           className="text-text-link hover:text-[#c7d2fe] transition-colors duration-150 underline break-all font-medium"
         >
-          {match[2]}
+          {renderInline(match[2])}
         </a>
       );
     } else if (match[4]) {
@@ -61,10 +61,10 @@ function renderInline(text: string): React.ReactNode[] {
       );
     } else if (match[6]) {
       // **bold**
-      parts.push(<strong key={parts.length} className="font-semibold">{match[6].slice(2, -2)}</strong>);
+      parts.push(<strong key={parts.length} className="font-semibold">{renderInline(match[6].slice(2, -2))}</strong>);
     } else if (match[7]) {
       // *italic*
-      parts.push(<em key={parts.length} className="italic">{match[7].slice(1, -1)}</em>);
+      parts.push(<em key={parts.length} className="italic">{renderInline(match[7].slice(1, -1))}</em>);
     }
 
     last = regex.lastIndex;
