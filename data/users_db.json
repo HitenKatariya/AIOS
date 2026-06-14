@@ -1,0 +1,30 @@
+{
+  "demo": {
+    "id": 1,
+    "username": "demo",
+    "email": "demo@example.com",
+    "hashed_password": "$2b$12$GD68f/wFkhEVBima025HWOS.3cnNJ0laRZ5rUDmZsEYizgLBYR/p2",
+    "is_active": true
+  },
+  "testuser99": {
+    "id": 2,
+    "username": "testuser99",
+    "email": "test99@example.com",
+    "hashed_password": "$2b$12$g0wiVjCTMbpbrLTpKyFSF.z8uX7YixpY8bRn7v1GdWCv1pIn8wwxO",
+    "is_active": true
+  },
+  "Hitenkatariya22": {
+    "id": 3,
+    "username": "Hitenkatariya22",
+    "email": "test2@gmail.com",
+    "hashed_password": "$2b$12$nlbrCMed/7v5rOgduT09Z.Cf4Gb.26HqeGHZ7N4i898LX27EoJ9zO",
+    "is_active": true
+  },
+  "hiten katariya": {
+    "id": 4,
+    "username": "hiten katariya",
+    "email": "hitenkatariya@gmail.com",
+    "hashed_password": "$2b$12$KsxXWHZ1MzvGADIeOf/geerqJNZnb.YzumZkfWzxIMtBRLCfsl.5i",
+    "is_active": true
+  }
+}

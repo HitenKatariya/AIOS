@@ -1,0 +1,36 @@
+{
+  "4": {
+    "name": "hitenkatariya from",
+    "username": "hiten katariya",
+    "email": "hitenkatariya@gmail.com",
+    "location": "surat",
+    "occupation": "",
+    "skills": [
+      "ml",
+      "ai",
+      "aiml"
+    ],
+    "goals": [],
+    "projects": [],
+    "education": [],
+    "preferences": {},
+    "notes": [],
+    "facts": [
+      "hello my name is hitenkatariya from surat"
+    ]
+  },
+  "1": {
+    "name": "",
+    "username": "demo",
+    "email": "demo@example.com",
+    "location": "",
+    "occupation": "",
+    "skills": [],
+    "goals": [],
+    "projects": [],
+    "education": [],
+    "preferences": {},
+    "notes": [],
+    "facts": []
+  }
+}
