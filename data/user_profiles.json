@@ -54,5 +54,24 @@
     "facts": [
       "hello my name is as you know and i am courrently in it field and build robots"
     ]
+  },
+  "6": {
+    "name": "",
+    "username": "bhumi baldania",
+    "email": "bhumi@gmail.com",
+    "location": "",
+    "occupation": "",
+    "skills": [
+      "git",
+      "github"
+    ],
+    "goals": [],
+    "projects": [],
+    "education": [],
+    "preferences": {},
+    "notes": [],
+    "facts": [
+      "based on my document i have one question for you"
+    ]
   }
 }

@@ -93,6 +93,16 @@ class ApiClient {
     });
   }
 
+  async upload(path: string, formData: FormData) {
+    const headers: Record<string, string> = {};
+    if (this.token) headers["Authorization"] = `Bearer ${this.token}`;
+    return this.request(`${API_BASE}${path}`, {
+      method: "POST",
+      headers,
+      body: formData,
+    });
+  }
+
 }
 
 export const api = new ApiClient();

@@ -33,5 +33,12 @@
     "email": "bhavin@gmail.com",
     "hashed_password": "$2b$12$oyIgk26Ol1XD/DRPw8DJ1uK/nUJKn9eVkyusTUzx8XMQ05/wSj/cq",
     "is_active": true
+  },
+  "bhumi baldania": {
+    "id": 6,
+    "username": "bhumi baldania",
+    "email": "bhumi@gmail.com",
+    "hashed_password": "$2b$12$QS2QxTDzp8jYkJ2EoJK7E.eRKJ5lSFRb1iCkGgjFX7IgbpbF88Yuu",
+    "is_active": true
   }
 }

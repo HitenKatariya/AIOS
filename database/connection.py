@@ -52,6 +52,9 @@ async def get_db() -> AsyncSession:
 async def init_db():
     global engine, async_session_factory, db_available
 
+    # Import models to register them with Base.metadata for table creation
+    from database import models
+
     # ── 1. Try the configured database (PostgreSQL via asyncpg) ──────────────
     pg_url = settings.database_url
     if pg_url and "asyncpg" in pg_url:

@@ -2,7 +2,7 @@ import uuid
 from datetime import timedelta
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File
 from fastapi.security import OAuth2PasswordRequestForm
 
 from pydantic import BaseModel
@@ -1260,3 +1260,128 @@ async def get_context(
     current_user: UserInDB = Depends(get_current_active_user),
 ):
     return context_manager.get_all(str(current_user.id))
+
+
+# ─── Documents Management ───────────────────────────────────────────
+
+@router.get("/documents")
+async def list_documents(
+    current_user: UserInDB = Depends(get_current_active_user),
+):
+    from database.operations import get_user_documents
+    docs = await get_user_documents(current_user.id)
+    return [
+        {
+            "id": doc.id,
+            "filename": doc.filename,
+            "content_type": doc.content_type,
+            "chunk_count": doc.chunk_count,
+            "created_at": doc.created_at.isoformat() if hasattr(doc.created_at, "isoformat") else str(doc.created_at),
+        }
+        for doc in docs
+    ]
+
+
+@router.post("/documents/upload")
+async def upload_document(
+    file: UploadFile = File(...),
+    current_user: UserInDB = Depends(get_current_active_user),
+):
+    import io
+    from database.operations import create_document
+    
+    filename = file.filename
+    content_type = file.content_type
+    contents = await file.read()
+    text = ""
+    
+    if filename.endswith(".txt") or filename.endswith(".md"):
+        try:
+            text = contents.decode("utf-8")
+        except UnicodeDecodeError:
+            text = contents.decode("latin-1")
+    elif filename.endswith(".pdf"):
+        try:
+            import pypdf
+            pdf_file = io.BytesIO(contents)
+            reader = pypdf.PdfReader(pdf_file)
+            extracted_text = []
+            for page in reader.pages:
+                extracted_text.append(page.extract_text() or "")
+            text = "\n".join(extracted_text)
+        except Exception as e:
+            raise HTTPException(status_code=400, detail=f"Failed to parse PDF file: {str(e)}")
+    elif filename.endswith(".docx"):
+        try:
+            import docx
+            docx_file = io.BytesIO(contents)
+            doc = docx.Document(docx_file)
+            text = "\n".join([p.text for p in doc.paragraphs])
+        except Exception as e:
+            raise HTTPException(status_code=400, detail=f"Failed to parse DOCX file: {str(e)}")
+    else:
+        raise HTTPException(
+            status_code=400,
+            detail="Unsupported file format. Please upload PDF, DOCX, TXT, or MD."
+        )
+        
+    if not text.strip():
+        raise HTTPException(status_code=400, detail="The uploaded file is empty or contains no extractable text.")
+        
+    try:
+        chunks = rag_retriever.chunk_document(text)
+        chunk_count = len(chunks)
+        
+        doc = await create_document(
+            user_id=current_user.id,
+            filename=filename,
+            content_type=content_type or "application/octet-stream",
+            chunk_count=chunk_count
+        )
+        
+        if not doc:
+            raise HTTPException(status_code=500, detail="Failed to save document metadata.")
+            
+        doc_ids = rag_retriever.index_document(
+            text=text,
+            user_id=str(current_user.id),
+            metadata={
+                "source": filename,
+                "document_id": doc.id,
+            }
+        )
+        
+        return {
+            "id": doc.id,
+            "filename": doc.filename,
+            "content_type": doc.content_type,
+            "chunk_count": doc.chunk_count,
+            "created_at": doc.created_at.isoformat() if hasattr(doc.created_at, "isoformat") else str(doc.created_at),
+            "message": f"Successfully indexed {len(doc_ids)} chunks."
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to index document: {str(e)}")
+
+
+@router.delete("/documents/{document_id}")
+async def delete_document(
+    document_id: int,
+    current_user: UserInDB = Depends(get_current_active_user),
+):
+    from database.operations import get_document, delete_document_db
+    
+    doc = await get_document(document_id, current_user.id)
+    if not doc:
+        raise HTTPException(status_code=404, detail="Document not found.")
+        
+    try:
+        rag_retriever.vector_store.collection.delete(where={"document_id": document_id})
+    except Exception as e:
+        import logging
+        logging.getLogger(__name__).warning("Failed to delete vectors for document %s: %s", document_id, e)
+        
+    success = await delete_document_db(document_id, current_user.id)
+    if not success:
+        raise HTTPException(status_code=500, detail="Failed to delete document from database.")
+        
+    return {"message": "Document deleted successfully."}

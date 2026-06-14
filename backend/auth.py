@@ -166,6 +166,30 @@ async def get_current_user(token: str = Depends(oauth2_scheme)) -> UserInDB:
     user = get_user(fake_users_db, token_data.username)
     if user is None:
         raise credentials_exception
+
+    # Self-healing: if the DB is active but the user is missing from DB, insert them
+    try:
+        from database.connection import db_available, async_session_factory
+        from database.models import User
+        if db_available and async_session_factory is not None:
+            async with async_session_factory() as session:
+                from sqlalchemy import select
+                res = await session.execute(select(User).where((User.username == user.username) | (User.email == user.email)))
+                existing = res.scalar_one_or_none()
+                if not existing:
+                    db_u = User(
+                        id=user.id,
+                        username=user.username,
+                        email=user.email,
+                        hashed_password=user.hashed_password,
+                        is_active=user.is_active
+                    )
+                    session.add(db_u)
+                    await session.commit()
+    except Exception as exc:
+        import logging
+        logging.getLogger(__name__).warning("Failed to auto-sync fallback user to SQL DB: %s", exc)
+
     return user
 
 
