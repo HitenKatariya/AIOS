@@ -38,6 +38,11 @@ class AgentChatRequest(BaseModel):
     agent_id: str = ""
 
 
+class ClaimRequest(BaseModel):
+    state: str
+
+
+
 settings = get_settings()
 router = APIRouter(prefix="/api/v1")
 
@@ -437,6 +442,116 @@ async def gmail_auth():
     return RedirectResponse(url=f"https://accounts.google.com/o/oauth2/v2/auth?{params}")
 
 
+@router.get("/integrations/status")
+async def integrations_status(
+    current_user: UserInDB = Depends(get_current_active_user),
+):
+    # Google (Gmail)
+    from integrations.gmail import GmailIntegration
+    gmail = GmailIntegration(str(current_user.id))
+    gmail_connected = False
+    try:
+        gmail_connected = gmail.is_authenticated()
+    except Exception:
+        pass
+
+    # Calendar
+    from integrations.calendar import CalendarIntegration
+    cal = CalendarIntegration(str(current_user.id))
+    cal_connected = False
+    try:
+        cal_connected = cal.is_authenticated()
+    except Exception:
+        pass
+
+    # Drive
+    from integrations.drive import GoogleDriveIntegration
+    drive = GoogleDriveIntegration(str(current_user.id))
+    drive_connected = False
+    try:
+        drive_connected = drive.is_authenticated()
+    except Exception:
+        pass
+
+    # GitHub
+    github_connected = False
+    if settings.github_token:
+        try:
+            from integrations.github import github_integration
+            github_integration.get_user()
+            github_connected = True
+        except Exception:
+            pass
+
+    # Slack
+    slack_connected = False
+    try:
+        from integrations.slack import slack_integration
+        slack_connected = slack_integration.is_configured()
+    except Exception:
+        pass
+
+    # LinkedIn
+    linkedin_connected = False
+    try:
+        from integrations.linkedin import linkedin_integration
+        linkedin_connected = linkedin_integration.is_configured() or bool(linkedin_integration._access_token)
+    except Exception:
+        pass
+
+    return {
+        "google": gmail_connected,
+        "calendar": cal_connected,
+        "drive": drive_connected,
+        "github": github_connected,
+        "slack": slack_connected,
+        "linkedin": linkedin_connected,
+    }
+
+
+@router.post("/integrations/{service}/disconnect")
+async def disconnect_integration(
+    service: str,
+    current_user: UserInDB = Depends(get_current_active_user),
+):
+    service = service.lower()
+    if service in ["gmail", "google", "drive", "calendar"]:
+        services_to_disconnect = [service]
+        if service == "google":
+            services_to_disconnect = ["gmail", "drive", "calendar"]
+        elif service == "gmail":
+            services_to_disconnect = ["gmail"]
+
+        import os
+        s = get_settings()
+        token_dir = os.path.join(s.chroma_persist_dir, "tokens")
+        
+        for s_name in services_to_disconnect:
+            token_path = os.path.join(token_dir, f"{s_name}_{current_user.id}.pickle")
+            if os.path.exists(token_path):
+                try:
+                    os.remove(token_path)
+                except Exception:
+                    pass
+        return {"status": "disconnected"}
+        
+    elif service == "github":
+        return {"status": "disconnected", "message": "GitHub is configured globally via environment variable."}
+        
+    elif service == "slack":
+        return {"status": "disconnected", "message": "Slack is configured globally via environment variable."}
+        
+    elif service == "linkedin":
+        try:
+            from integrations.linkedin import linkedin_integration
+            linkedin_integration._access_token = None
+        except Exception:
+            pass
+        return {"status": "disconnected"}
+        
+    raise HTTPException(status_code=400, detail=f"Unsupported service: {service}")
+
+
 @router.get("/integrations/google/callback")
 async def google_callback(code: str, state: str = "", error: str = ""):
     if error:
@@ -456,20 +571,18 @@ async def google_callback(code: str, state: str = "", error: str = ""):
     with open(pending_path, "wb") as f:
         pickle.dump(creds, f)
 
-    from fastapi.responses import HTMLResponse
-    return HTMLResponse(
-        "<html><body><h2>Google Authenticated!</h2>"
-        "<p>Close this tab and claim your token via API:</p>"
-        f"<code>POST /api/v1/integrations/{service}/claim?state={state}</code>"
-        "<p>(with your JWT Bearer token)</p></body></html>"
+    from fastapi.responses import RedirectResponse
+    return RedirectResponse(
+        url=f"http://localhost:3000/integrations/callback?service={service}&state={state}"
     )
 
 
 @router.post("/integrations/gmail/claim")
 async def gmail_claim(
-    state: str,
+    body: ClaimRequest,
     current_user: UserInDB = Depends(get_current_active_user),
 ):
+    state = body.state
     import os, pickle
     s = get_settings()
     token_dir = os.path.join(s.chroma_persist_dir, "tokens")
@@ -565,9 +678,10 @@ async def calendar_auth():
 
 @router.post("/integrations/calendar/claim")
 async def calendar_claim(
-    state: str,
+    body: ClaimRequest,
     current_user: UserInDB = Depends(get_current_active_user),
 ):
+    state = body.state
     import os, pickle
     s = get_settings()
     token_dir = os.path.join(s.chroma_persist_dir, "tokens")
@@ -787,9 +901,10 @@ async def drive_auth():
 
 @router.post("/integrations/drive/claim")
 async def drive_claim(
-    state: str,
+    body: ClaimRequest,
     current_user: UserInDB = Depends(get_current_active_user),
 ):
+    state = body.state
     import os, pickle
     s = get_settings()
     token_dir = os.path.join(s.chroma_persist_dir, "tokens")

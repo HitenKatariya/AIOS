@@ -63,7 +63,8 @@
     "occupation": "",
     "skills": [
       "git",
-      "github"
+      "github",
+      "mern"
     ],
     "goals": [],
     "projects": [],
@@ -73,5 +74,37 @@
     "facts": [
       "based on my document i have one question for you"
     ]
+  },
+  "8": {
+    "name": "",
+    "username": "Hitenvk",
+    "email": "hitenvk22@gmail.com",
+    "location": "CHARUSAT University",
+    "occupation": "very interested in the Full Stack Developer",
+    "skills": [
+      "python",
+      "react",
+      "node",
+      "go",
+      "mern",
+      "fastapi",
+      "flask",
+      "ml",
+      "ai",
+      "aiml",
+      "sql",
+      "mongodb",
+      "aws",
+      "git",
+      "github"
+    ],
+    "goals": [
+      "a 4–6 month internship opportunity and available to join immediately"
+    ],
+    "projects": [],
+    "education": [],
+    "preferences": {},
+    "notes": [],
+    "facts": []
   }
 }
